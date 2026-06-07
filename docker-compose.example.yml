@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  slack-sweeper-bot:
+    build: .
+    container_name: slack-sweeper-bot
+    restart: unless-stopped
+    environment:
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - SLACK_SIGNING_SECRET=${SLACK_SIGNING_SECRET}
+      - SLACK_APP_TOKEN=${SLACK_APP_TOKEN}
+      - RESPONSE_TEXT=${RESPONSE_TEXT:-DispatchZipity: Zipity will take it ✅}
+    ports:
+      - "3000:3000"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,17 @@
+{
+  "name": "slack-sweeper-bot",
+  "version": "1.0.0",
+  "description": "Auto-responds to sweeper coverage messages in Slack within a PT time window",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "@slack/bolt": "^3.17.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
